@@ -1,30 +1,46 @@
-# DocuScope — React PDF analyzer UI
+# AI PDF Analyzer
 
-A React + Vite frontend for the Spring Boot PDF analyzer in this repository. It provides PDF upload, document-aware questions, answer citations, suggested prompts, and responsive layouts for desktop and mobile.
+An AI-powered PDF analysis application built using **Java, Spring Boot, Spring AI, and PostgreSQL with pgvector**. The application allows users to upload PDF documents and interact with their content through natural-language questions.
 
-## Run locally
+It uses **Retrieval-Augmented Generation (RAG)** to extract and process document content, generate vector embeddings, and retrieve relevant information to provide context-aware answers using Google's Gemini AI.
 
-```bash
-npm install
-npm run dev
-```
+## 🚀 Key Features
 
-Vite serves the frontend on port `5173` and proxies `/api` requests to the Spring Boot backend at `http://127.0.0.1:8080` by default. Start the backend separately, then upload a PDF in the browser.
+- **PDF Upload:** Upload PDF documents for automated processing.
+- **Text Extraction:** Extract textual content from PDFs using Spring AI document readers.
+- **Document Chunking:** Split extracted content into smaller chunks for efficient processing.
+- **Vector Embeddings:** Generate embeddings using Google's embedding model.
+- **Vector Storage:** Store and manage document embeddings using PostgreSQL and pgvector.
+- **AI-Powered Question Answering:** Ask natural-language questions about uploaded documents.
+- **Context-Aware Responses:** Retrieve relevant document chunks to generate accurate, context-based answers.
+- **Document-Based Retrieval:** Filter retrieved information using document IDs.
 
-To proxy to a backend on another host or port:
+## 🛠️ Tech Stack
 
-```bash
-API_PROXY_TARGET=http://localhost:8081 npm run dev
-```
+- **Language:** Java 21
+- **Backend Framework:** Spring Boot 4
+- **AI Framework:** Spring AI
+- **LLM Integration:** Google Gemini
+- **Database:** PostgreSQL 18
+- **Vector Database:** pgvector
+- **ORM:** Spring Data JPA
+- **Build Tool:** Maven
 
-## API integration
+## ⚙️ How It Works
 
-- `POST /api/pdf/upload` — multipart form field `file`; expects a JSON response containing `document_id` and optionally `filename` / `message`.
-- `POST /api/pdf/ask` — JSON body `{ "question": "...", "documentId": "..." }`; displays `answer` and any `sources` (`file_name`, `page_number`).
+1. Upload a PDF document through the REST API.
+2. Extract text from the uploaded document.
+3. Split the extracted content into smaller chunks.
+4. Generate vector embeddings for each chunk.
+5. Store the embeddings and associated metadata in PostgreSQL using pgvector.
+6. Submit a question through the API.
+7. Retrieve relevant document chunks using vector similarity search.
+8. Pass the retrieved context to Gemini to generate an AI-powered response.
 
-## Production build
+## 🎯 Project Objective
 
-```bash
-npm run build
-npm run preview
-```
+The primary objective is to build a practical RAG-based application that demonstrates the integration of Large Language Models, vector databases, document processing, and backend development to enable intelligent document interaction.
+
+---
+
+**Developed using Java, Spring Boot, Spring AI, Google Gemini, and PostgreSQL.**
